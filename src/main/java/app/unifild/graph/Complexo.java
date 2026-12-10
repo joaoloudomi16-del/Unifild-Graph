@@ -17,7 +17,11 @@ public final class Complexo {
 
     public static final Complexo I = new Complexo(0, 1);
 
-    public Complexo(double re, double im) { this.re = re; this.im = im; }
+    public Complexo(double re, double im) {
+        // + 0.0 tira o "−0": sem isto, √(−4) dava −2i (o argumento de −4 − 0i é −π)
+        this.re = re + 0.0;
+        this.im = im + 0.0;
+    }
 
     public static Complexo real(double v) { return new Complexo(v, 0); }
 

@@ -1435,7 +1435,16 @@ public class UnifildGraph extends JPanel {
         } catch (Calculadora.ErroSintaxe e) {
             contas.add(new String[]{exp, null, "syntax", "1"});
         } catch (Calculadora.ErroMatematico e) {
-            contas.add(new String[]{exp, null, "math", "1"});
+            // sem resultado real (ex.: √(−4), ln(−1)): tenta nos complexos
+            String z = null;
+            try {
+                Complexo c = Complexo.calcular(exp, motor.isGraus());
+                if (!c.ehReal()) z = c.texto();
+            } catch (Calculadora.ErroSintaxe | Calculadora.ErroMatematico | RuntimeException ignorado) { }
+            if (z != null) {
+                contas.add(new String[]{exp, null, z, "0"});
+                guardarNaBD("calc", exp, null, z, null);
+            } else contas.add(new String[]{exp, null, "math", "1"});
         }
         entradaCalculo.setText("");
         posHistorico = -1;
