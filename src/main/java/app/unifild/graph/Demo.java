@@ -14,7 +14,9 @@ public final class Demo {
             if (args.length > 0) calc.setIdioma(args[0]);
             UnifildGraph.Estilo estilo = UnifildGraph.Estilo.escuro();
             calc.aplicarEstilo(estilo);
-            calc.setHistorico(Historico.emFicheiro(Path.of(System.getProperty("user.home"), ".unifild-graph", "historico.txt")));
+            Path pasta = Path.of(System.getProperty("user.home"), ".unifild-graph");
+            calc.setHistorico(Historico.emFicheiro(pasta.resolve("historico.txt")));
+            calc.setPastaScripts(pasta.resolve("scripts"));
             JFrame janela = new JFrame("Unifild Graph");
             janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             janela.getContentPane().setBackground(estilo.fundo);

@@ -90,9 +90,9 @@ public class UnifildGraph extends JPanel {
 
     // ---------- ecrã das aplicações ----------
     // ordem do ecrã das aplicações (como a NumWorks); "stat" e "reg" abrem as Listas das Funções
-    static final String[] IDS_APPS = {"calc", "func", "eq", "stat", "reg", "prob", "inf", "seq", "mat", "fin", "uni", "tab", "defs"};
+    static final String[] IDS_APPS = {"calc", "func", "eq", "stat", "reg", "prob", "inf", "seq", "java", "mat", "fin", "uni", "tab", "defs"};
     private static final String[] CHAVES_APPS = {"appCalc", "appFunc", "appEq", "appStat", "appReg", "appProb", "appInf",
-            "appSeq", "appMat", "appFin", "appUnits", "appTab", "appSettings"};
+            "appSeq", "appJava", "appMat", "appFin", "appUnits", "appTab", "appSettings"};
     private final java.util.LinkedHashMap<String, Aplicacao> extras = new java.util.LinkedHashMap<>();
     private final java.util.HashMap<String, JLabel> tituloPorPagina = new java.util.HashMap<>();
     private final java.util.HashMap<String, JLabel> dicaPorPagina = new java.util.HashMap<>();
@@ -256,7 +256,7 @@ public class UnifildGraph extends JPanel {
         paginaEmConstrucao = "tab";
         paginas.add(construirTabela(), "tab");
         for (Aplicacao a : new Aplicacao[]{new AppProbabilidades(this), new AppInferencia(this),
-                new AppSucessoes(this), new AppMatrizes(this), new AppFinancas(this), new AppUnidades(this), new AppDefinicoes(this)}) {
+                new AppSucessoes(this), new AppJava(this), new AppMatrizes(this), new AppFinancas(this), new AppUnidades(this), new AppDefinicoes(this)}) {
             extras.put(a.id(), a);
             paginaEmConstrucao = a.id();
             JLabel d = new JLabel();
@@ -313,6 +313,15 @@ public class UnifildGraph extends JPanel {
         boolean ver = historico != Historico.NENHUM;
         for (JButton b : botoesHistorico) b.setVisible(ver);
         if (btnHistCalculos != null) btnHistCalculos.setVisible(ver);
+    }
+
+    /**
+     * Pasta onde a aplicação Java guarda os scripts (.java). Sem isto, os scripts ficam só em memória.
+     * A aplicação Java precisa do JDK (tem o JShell); sem ele mostra um aviso.
+     */
+    public void setPastaScripts(java.nio.file.Path pasta) {
+        Aplicacao a = extras.get("java");
+        if (a instanceof AppJava j) j.setPasta(pasta);
     }
 
     /** A calculadora de contas, para usar sem janela (por exemplo {@code getMotor().calcular("2+2")}). */

@@ -16,6 +16,7 @@ Here I give to all who want it a calculator with graphical properties like **Uni
 | **Probability** | Normal, binomial, Poisson, geometric, Student's t, χ², Fisher's F, exponential, uniform; P(X ≤ x), P(a ≤ X ≤ b), inverse, with the area shaded |
 | **Inference** | Hypothesis tests and confidence intervals: mean (t and z), proportion, two means (Welch), two proportions |
 | **Sequences** | Up to 3 sequences, explicit or recursive, with table, graph and sums |
+| **Java** | Instead of Python: write Java scripts and run them, plus a `jshell>` console, with the calculator classes ready to use (needs a JDK) |
 | **Matrices** | Matrices and vectors A–D: `det`, `inv`, `A^T`, `rref`, `rank`, `tr`, `dot`, `cross`, `norm`, powers |
 | **Finance** | Compound interest (TVM solver: N, I%, PV, PMT, FV) and simple interest |
 | **Units** | 14 quantities (length, energy, power, pressure, temperature, radiation dose…) |
@@ -62,6 +63,7 @@ UnifildGraph calc = new UnifildGraph();
 calc.setIdioma("EN");                                   // PT, EN, ES, FR, DE, IT, PL, CS, SK, RU, LV, HR, BS, RO, SL, TR
 calc.aplicarEstilo(UnifildGraph.Estilo.escuro());       // escuro, claro, candy, galaxia, solarized
 calc.setHistorico(Historico.emFicheiro(Path.of("history.txt")));   // optional: by default it is kept in memory
+calc.setPastaScripts(Path.of("scripts"));               // optional: where the Java app keeps its scripts
 
 JFrame window = new JFrame("Calculator");
 window.add(calc);
@@ -96,10 +98,21 @@ Unidades.converter("energia", 1, "kWh", "MJ");                // 3.6
 Sucessao.recorrente("u", "2u(n)", 1, 0).termo(10);            // 1024
 ```
 
+### The Java app
+
+The Java app uses **JShell**, which only comes with the **JDK**. On a plain Java runtime the app shows a short notice and every other app keeps working. Scripts run in a separate JVM, so **Stop** can end an infinite loop without closing the calculator. Inside a script you can use `Calculadora`, `Complexo`, `Matriz`, `Probabilidade` and the rest of the library:
+
+```java
+var c = new Calculadora();
+c.calcular("int(x^2,x,0,3)").valor        // 9.0
+Probabilidade.normal(0, 1).cdf(1.96)      // 0.9750021048517796
+```
+
 ## Keyboard
 
 - **Esc** goes back to the apps screen, **arrows + Enter** open an app.
 - In Calculation, **↑ ↓** bring back earlier calculations.
+- In the Java app, **Ctrl+Enter** runs the script.
 - The **menu key** (next to the right Ctrl) opens the toolbox with ∫, Σ, d/dx and the other functions.
 
 ## Building
@@ -118,4 +131,4 @@ The jar ends up in `target/`. Every push is built by GitHub Actions, and pushing
 
 ## Português
 
-O **Unifild Graph** é a calculadora gráfica do [Unifild](https://unifild.web.app) numa biblioteca Java para quem a quiser usar nos seus programas: cálculo (também com números complexos), funções, equações, estatística, regressão, probabilidades, inferência, sucessões, matrizes, finanças, unidades e tabela periódica, em 16 idiomas e sem base de dados. Para usar, basta `new UnifildGraph()` e pô-la numa janela, como no exemplo acima.
+O **Unifild Graph** é a calculadora gráfica do [Unifild](https://unifild.web.app) numa biblioteca Java para quem a quiser usar nos seus programas: cálculo (também com números complexos), funções, equações, estatística, regressão, probabilidades, inferência, sucessões, Java (no lugar do Python), matrizes, finanças, unidades e tabela periódica, em 16 idiomas e sem base de dados. Para usar, basta `new UnifildGraph()` e pô-la numa janela, como no exemplo acima.
