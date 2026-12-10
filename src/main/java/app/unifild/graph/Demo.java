@@ -19,6 +19,7 @@ public final class Demo {
             calc.setPastaScripts(pasta.resolve("scripts"));
             JFrame janela = new JFrame("Unifild Graph");
             janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            janela.setIconImages(UnifildGraph.icones());
             janela.getContentPane().setBackground(estilo.fundo);
             janela.add(calc);
             janela.setSize(1100, 720);

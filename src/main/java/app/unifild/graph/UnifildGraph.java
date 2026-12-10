@@ -32,6 +32,19 @@ public class UnifildGraph extends JPanel {
      * {@link #candy()}, {@link #galaxia()}, {@link #solarized()}) ou preencha os campos à mão e passe-o a
      * {@link UnifildGraph#aplicarEstilo(Estilo)}.
      */
+    /**
+     * O ícone do Unifild Graph em vários tamanhos (16 a 256 px), para usar em
+     * {@code janela.setIconImages(UnifildGraph.icones())}.
+     */
+    public static java.util.List<java.awt.Image> icones() {
+        java.util.List<java.awt.Image> lista = new java.util.ArrayList<>();
+        for (int n : new int[] {16, 24, 32, 48, 64, 128, 256}) {
+            java.net.URL url = UnifildGraph.class.getResource("/icone/icone-" + n + ".png");
+            if (url != null) lista.add(new javax.swing.ImageIcon(url).getImage());
+        }
+        return lista;
+    }
+
     public static final class Estilo {
         public Color fundo, cartao, borda, campo, campoBorda, texto, destaque, destaqueTexto, resultado;
         public String fonte = Plataforma.fonte("Segoe UI");
